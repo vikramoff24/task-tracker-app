@@ -72,10 +72,21 @@
   Fill them out with the right edge cases.
 -->
 
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+- What happens when static seed data is empty or contains malformed fields?
+- How does the UI behave when user actions attempt unsupported persistence operations?
+- How does the app recover when in-memory state is reset by page reload?
 
 ## Requirements *(mandatory)*
+
+### Constitutional Constraints *(mandatory)*
+
+- Implementation MUST use plain JavaScript (ES2020), plain HTML5, and one CSS stylesheet.
+- Source files MUST remain under `src/` with `src/index.html`, `src/main.js`, and `src/styles.css`.
+- Solution MUST NOT introduce TypeScript, build steps, backend services, API calls, runtime npm
+  dependencies, or external CDN libraries.
+- Application data MUST come from static seed data defined in JavaScript.
+- Code style MUST prefer `const`, use small single-responsibility functions, and include JSDoc on
+  exported functions.
 
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.

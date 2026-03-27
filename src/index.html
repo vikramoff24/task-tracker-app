@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Task Tracker</h1>
+      <p class="subtitle">Manage your tasks efficiently</p>
+    </header>
+
+    <main>
+      <!-- Add Task Form (T003) -->
+      <section class="add-task-section">
+        <form id="add-form" class="add-form">
+          <div class="form-group">
+            <label for="add-input">Task Title</label>
+            <input
+              type="text"
+              id="add-input"
+              class="add-input"
+              placeholder="Enter a new task..."
+              required
+            />
+          </div>
+          <button type="submit" class="add-button">Add Task</button>
+        </form>
+        
+        <!-- Validation Message (T022) -->
+        <div id="validation-message" class="validation-container"></div>
+      </section>
+
+      <!-- Counter Display (T013) -->
+      <section class="counter-section">
+        <p class="counter-label">
+          <strong id="counter">3 tasks left</strong>
+        </p>
+      </section>
+
+      <!-- Task List (T011) -->
+      <section class="task-list-section">
+        <ul id="task-list" class="task-list" role="list"></ul>
+      </section>
+
+      <!-- Empty State (T003) -->
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <p class="empty-state-message">No tasks yet. Create one to get started!</p>
+      </div>
+    </main>
+
+    <footer>
+      <p class="footer-text">Task Tracker &copy; 2025</p>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

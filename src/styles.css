@@ -1,0 +1,507 @@
+/* ========================================================================== */
+/* Global Reset and Base Styles (T010) */
+/* ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ========================================================================== */
+/* Semantic Element Styling (T010) */
+/* ========================================================================== */
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #222;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+button:focus {
+    outline: 3px solid #4a90e2;
+    outline-offset: 2px;
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+input {
+    font-family: inherit;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 0.5rem 0.75rem;
+    transition: border-color 0.2s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #4a90e2;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ========================================================================== */
+/* Layout Container */
+/* ========================================================================== */
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 0;
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+    font-size: 0.875rem;
+    color: #999;
+}
+
+.footer-text {
+    margin-bottom: 0;
+}
+
+/* ========================================================================== */
+/* Form Styling (T010, T021) */
+/* ========================================================================== */
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.add-form {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-end;
+    margin-bottom: 1.5rem;
+}
+
+.add-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.add-button {
+    background-color: #4a90e2;
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1.5rem;
+    white-space: nowrap;
+}
+
+.add-button:hover {
+    background-color: #357abd;
+}
+
+.add-button:focus {
+    outline: 3px solid #357abd;
+    outline-offset: 2px;
+}
+
+.add-button:active {
+    background-color: #2a5898;
+}
+
+/* ========================================================================== */
+/* Counter Styling (T013) */
+/* ========================================================================== */
+
+.counter-section {
+    padding: 1rem;
+    background-color: #f0f8ff;
+    border-left: 4px solid #4a90e2;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+
+.counter-label {
+    margin-bottom: 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+#counter {
+    color: #4a90e2;
+}
+
+/* ========================================================================== */
+/* Validation Message Styling (T022) */
+/* ========================================================================== */
+
+.validation-container {
+    margin-top: 0.5rem;
+}
+
+.validation-message {
+    color: #d32f2f;
+    font-size: 0.875rem;
+    background-color: #ffebee;
+    border: 1px solid #ef5350;
+    border-radius: 4px;
+    padding: 0.75rem;
+    margin-bottom: 0;
+}
+
+/* ========================================================================== */
+/* Task List Styling (T011, T014, T016) */
+/* ========================================================================== */
+
+.task-list-section {
+    margin-bottom: 2rem;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.task-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-color: #4a90e2;
+}
+
+.task-item:focus-within {
+    outline: 2px solid #4a90e2;
+    outline-offset: 1px;
+}
+
+.task-checkbox {
+    flex-shrink: 0;
+}
+
+.task-title {
+    flex: 1;
+    word-break: break-word;
+    color: #333;
+    font-weight: 500;
+}
+
+/* ========================================================================== */
+/* Completed Task Styling (T014, T026) */
+/* ========================================================================== */
+
+.task-item.completed {
+    background-color: #f9f9f9;
+    opacity: 0.8;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/* ========================================================================== */
+/* Delete Button Styling (T030) */
+/* ========================================================================== */
+
+.task-delete {
+    flex-shrink: 0;
+    background-color: #f44336;
+    color: white;
+    font-size: 0.875rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 3px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.task-item:hover .task-delete {
+    opacity: 1;
+}
+
+.task-delete:hover {
+    background-color: #da190b;
+    transform: translateY(-1px);
+}
+
+.task-delete:focus {
+    outline: 2px solid #f44336;
+    outline-offset: 1px;
+}
+
+.task-delete:active {
+    background-color: #ba0000;
+}
+
+/* ========================================================================== */
+/* Empty State Styling */
+/* ========================================================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    background-color: #fafafa;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    color: #999;
+}
+
+.empty-state-message {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+/* ========================================================================== */
+/* Accessibility and Focus States */
+/* ========================================================================== */
+
+/* Visible focus indicators for keyboard navigation */
+:focus-visible {
+    outline: 3px solid #4a90e2;
+    outline-offset: 2px;
+}
+
+/* Skip link for accessibility (not used in this simple SPA but good practice) */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #4a90e2;
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ========================================================================== */
+/* Responsive Design */
+/* ========================================================================== */
+
+/* Tablet and smaller (769px and below) */
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+
+    .container {
+        padding: 1.5rem 1rem;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    .add-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-button {
+        width: 100%;
+    }
+
+    .task-item {
+        flex-wrap: wrap;
+    }
+
+    .task-delete {
+        align-self: flex-end;
+        margin-top: 0.5rem;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .add-button {
+        padding: 0.5rem 1rem;
+    }
+
+    .task-item {
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+
+    .task-delete {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.6rem;
+    }
+}
+
+/* Dark mode preference (optional enhancement) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1e1e1e;
+        color: #e0e0e0;
+    }
+
+    h1 {
+        color: #f5f5f5;
+    }
+
+    .task-item {
+        background-color: #2a2a2a;
+        border-color: #444;
+    }
+
+    .task-item:hover {
+        border-color: #5a9fd4;
+    }
+
+    .task-item.completed {
+        background-color: #1a1a1a;
+    }
+
+    .task-title {
+        color: #d0d0d0;
+    }
+
+    .task-item.completed .task-title {
+        color: #666;
+    }
+
+    .counter-section {
+        background-color: #1a2a3a;
+        border-left-color: #5a9fd4;
+    }
+
+    .counter-label {
+        color: #d0d0d0;
+    }
+
+    #counter {
+        color: #5a9fd4;
+    }
+
+    .empty-state {
+        background-color: #2a2a2a;
+        border-color: #444;
+        color: #666;
+    }
+
+    header {
+        border-bottom-color: #444;
+    }
+
+    footer {
+        border-top-color: #444;
+        color: #666;
+    }
+
+    .add-input {
+        background-color: #2a2a2a;
+        border-color: #444;
+        color: #e0e0e0;
+    }
+
+    .add-input:focus {
+        border-color: #5a9fd4;
+        box-shadow: 0 0 0 3px rgba(90, 159, 212, 0.1);
+    }
+
+    label {
+        color: #bbb;
+    }
+}

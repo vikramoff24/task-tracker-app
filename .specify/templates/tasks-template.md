@@ -6,7 +6,7 @@ description: "Task list template for feature implementation"
 # Tasks: [FEATURE NAME]
 
 **Input**: Design documents from `/specs/[###-feature-name]/`
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md
 
 **Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
 
@@ -20,10 +20,9 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Static SPA**: `src/` at repository root (`index.html`, `main.js`, `styles.css`)
+- Optional tests (if requested): `tests/` at repository root
+- Do not create `dist/`, `build/`, `backend/`, or `api/` directories
 
 <!-- 
   ============================================================================
@@ -33,7 +32,7 @@ description: "Task list template for feature implementation"
   - User stories from spec.md (with their priorities P1, P2, P3...)
   - Feature requirements from plan.md
   - Entities from data-model.md
-  - Endpoints from contracts/
+  - Interaction flows and UI behaviors from plan/spec artifacts
   
   Tasks MUST be organized by user story so each story can be:
   - Implemented independently
@@ -48,9 +47,9 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create/confirm `src/` structure with `src/index.html`, `src/main.js`, and `src/styles.css`
+- [ ] T002 Add static seed data scaffolding in `src/main.js`
+- [ ] T003 [P] Document constitution constraints in feature plan/spec artifacts
 
 ---
 
@@ -62,12 +61,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Define shared task entity shape and validation helpers in `src/main.js`
+- [ ] T005 [P] Implement seed-data-to-view-model mapping utilities in `src/main.js`
+- [ ] T006 [P] Implement DOM render helpers for core task list sections in `src/main.js`
+- [ ] T007 Create shared UI state module-level constants in `src/main.js`
+- [ ] T008 Add user-facing error/empty-state rendering behavior in `src/main.js`
+- [ ] T009 Ensure all exported helpers include JSDoc and prefer `const`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -83,17 +82,17 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] UI behavior test for [user journey] in tests/[name].test.js
+- [ ] T011 [P] [US1] Seed data rendering test in tests/[name].test.js
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Implement task filtering helper in src/main.js
+- [ ] T013 [P] [US1] Implement task item rendering helper in src/main.js
+- [ ] T014 [US1] Implement primary user interaction flow in src/main.js (depends on T012, T013)
+- [ ] T015 [US1] Update structural markup for story needs in src/index.html
+- [ ] T016 [US1] Add validation and empty/error-state handling in src/main.js
+- [ ] T017 [US1] Add style rules for story states in src/styles.css
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -107,15 +106,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] UI behavior test for [user journey] in tests/[name].test.js
+- [ ] T019 [P] [US2] In-memory state transition test in tests/[name].test.js
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] Implement secondary interaction helper in src/main.js
+- [ ] T021 [US2] Implement user story 2 flow in src/main.js
+- [ ] T022 [US2] Update HTML hooks required by story in src/index.html
+- [ ] T023 [US2] Integrate with User Story 1 UI/state components (if needed)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -129,14 +128,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] UI behavior test for [user journey] in tests/[name].test.js
+- [ ] T025 [P] [US3] Rendering regression test in tests/[name].test.js
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Implement tertiary helper logic in src/main.js
+- [ ] T027 [US3] Implement user story 3 flow in src/main.js
+- [ ] T028 [US3] Add corresponding visual states in src/styles.css
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -150,11 +149,11 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
+- [ ] TXXX [P] Documentation updates in specs/[###-feature-name]/
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
+- [ ] TXXX Verify constitution compliance (no backend, no API calls, no runtime external deps)
 - [ ] TXXX Run quickstart.md validation
 
 ---
@@ -179,9 +178,9 @@ Examples of foundational tasks (adjust based on your project):
 ### Within Each User Story
 
 - Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
-- Core implementation before integration
+- Data helpers before render helpers
+- Render helpers before interaction wiring
+- Core implementation before cross-story integration
 - Story complete before moving to next priority
 
 ### Parallel Opportunities
@@ -199,12 +198,12 @@ Examples of foundational tasks (adjust based on your project):
 
 ```bash
 # Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+Task: "UI behavior test for [user journey] in tests/[name].test.js"
+Task: "Seed data rendering test in tests/[name].test.js"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch implementation helpers for User Story 1 together:
+Task: "Implement task filtering helper in src/main.js"
+Task: "Implement task item rendering helper in src/main.js"
 ```
 
 ---

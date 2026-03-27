@@ -1,50 +1,98 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: template-placeholder → 1.0.0
+- Modified principles:
+	- N/A → I. Static-Only Web Architecture
+	- N/A → II. Zero-Dependency Runtime
+	- N/A → III. Deterministic In-Memory Data
+	- N/A → IV. Simple, Modular JavaScript
+	- N/A → V. File Layout and Entry Points Are Contractual
+- Added sections:
+	- Technical Constraints & Architecture
+	- Development Workflow & Quality Gates
+- Removed sections:
+	- None
+- Templates requiring updates:
+	- ✅ .specify/templates/plan-template.md
+	- ✅ .specify/templates/spec-template.md
+	- ✅ .specify/templates/tasks-template.md
+	- ⚠ pending (directory not present): .specify/templates/commands/*.md
+	- ✅ runtime guidance check complete (no README.md, docs/quickstart.md, or agent guidance files found)
+- Follow-up TODOs:
+	- None
+-->
+
+# Task Tracker App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Static-Only Web Architecture
+The application MUST be a static single-page web app built with plain HTML5, plain JavaScript
+(ES2020), and one plain CSS stylesheet. The project MUST NOT introduce TypeScript, build tools,
+transpilers, bundlers, backend services, API calls, or server-side runtime logic. Rationale:
+this keeps setup friction near zero and guarantees local-open execution in any modern browser.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Zero-Dependency Runtime
+Runtime code MUST NOT depend on npm packages, CDN libraries, or any external third-party script
+or stylesheet. Browser-native APIs are the only allowed runtime platform dependencies. Dev-only
+tooling MAY be added only if it does not alter runtime artifacts or require a build output.
+Rationale: predictable execution, offline resilience, and minimal supply-chain risk.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Deterministic In-Memory Data
+All application data MUST be static seed data defined in JavaScript source files. The app MUST
+NOT perform network fetching, remote persistence, or backend synchronization. Features that imply
+mutation MUST operate against in-memory state for the page session only. Rationale: deterministic
+behavior and reproducible demos without infrastructure.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Simple, Modular JavaScript
+Code MUST prefer `const` over `let` unless reassignment is required. Logic MUST be organized into
+small, single-responsibility functions. Every exported function MUST include JSDoc describing
+purpose, parameters, and return value. Rationale: clarity, maintainability, and ease of review in
+a no-framework codebase.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. File Layout and Entry Points Are Contractual
+All source files MUST reside under `src/`. The HTML shell MUST be `src/index.html`, the JavaScript
+entry point MUST be `src/main.js`, and the sole stylesheet MUST be `src/styles.css`. The project
+MUST NOT add `dist/` or checked-in build artifacts. Rationale: uniform project navigation and
+elimination of generated-file drift.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technical Constraints & Architecture
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Target architecture: static SPA rendered in the browser.
+- Approved language/runtime: JavaScript ES2020 in modern browsers.
+- Approved assets: HTML5 and one global stylesheet.
+- Prohibited additions: backend code, API integrations, runtime package managers, external CDNs,
+	build pipelines that generate deploy artifacts, and parallel source trees outside `src/`.
+- Data model source of truth: seed constants in JavaScript files under `src/`.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow & Quality Gates
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Each change MUST include a constitution compliance check in planning and review artifacts.
+- Feature specs MUST state how functionality is validated without backend or network dependencies.
+- Implementation plans MUST keep paths and architecture aligned with the required `src/` layout.
+- Task plans MUST group work into independently testable user stories and preserve static-only
+	constraints.
+- Pull requests MUST fail review if they introduce prohibited technologies or violate file layout,
+	data, or coding standards defined above.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the authoritative engineering policy for this repository. In case of conflict,
+this document supersedes informal practices and template defaults.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Amendment procedure:
+1. Propose change with explicit rationale and impact summary.
+2. Update dependent templates and guidance files in the same change.
+3. Record version bump rationale using semantic versioning rules.
+4. Obtain maintainer approval before merge.
+
+Versioning policy:
+- MAJOR: Removing or redefining a core principle in a backward-incompatible way.
+- MINOR: Adding a new principle or materially expanding governance requirements.
+- PATCH: Clarifications, wording improvements, and non-semantic refinements.
+
+Compliance review expectations:
+- Every plan, spec, task list, and pull request MUST demonstrate constitutional compliance.
+- Reviewers MUST document any exceptions and require an approved amendment for permanent changes.
+
+**Version**: 1.0.0 | **Ratified**: 2026-03-27 | **Last Amended**: 2026-03-27

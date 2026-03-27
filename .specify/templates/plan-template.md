@@ -17,21 +17,27 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: JavaScript (ES2020)  
+**Primary Dependencies**: None at runtime (browser-native APIs only)  
+**Storage**: Static seed data in JavaScript (in-memory at runtime)  
+**Testing**: Manual browser validation (add automated tests only if explicitly requested)  
+**Target Platform**: Modern desktop/mobile web browsers
+**Project Type**: Static single-page web application  
+**Performance Goals**: Fast first render on static assets; smooth interaction for task list operations  
+**Constraints**: No TypeScript, no build step, no backend, no API calls, no runtime npm deps, no external CDN libraries  
+**Scale/Scope**: Single-page task tracker with local in-memory interactions
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- MUST use only plain HTML5, JavaScript (ES2020), and one CSS stylesheet.
+- MUST keep all source files under `src/`.
+- MUST use `src/index.html`, `src/main.js`, and `src/styles.css` as contractual entry files.
+- MUST NOT introduce TypeScript, build pipelines, backend code, API calls, runtime npm dependencies,
+  or external CDN libraries.
+- MUST define and use static seed data in JavaScript for all app data.
+- MUST prefer `const`, keep functions single-responsibility, and document exported functions with JSDoc.
 
 ## Project Structure
 
@@ -48,51 +54,15 @@ specs/[###-feature]/
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+├── index.html
+├── main.js
+└── styles.css
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: Static SPA structure with contractual entry points in `src/` only.
 
 ## Complexity Tracking
 
